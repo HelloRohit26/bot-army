@@ -1,0 +1,20 @@
+{
+  "kind": "hybrid",
+  "name": "Demo: explore, then load test the real journeys",
+  "config": {
+    "explore": {
+      "url": "http://localhost:8000",
+      "task": "Look around and try the main features like a first-time visitor.",
+      "bots": 4,
+      "brain": {"provider": "monkey"},
+      "max_steps": 15
+    },
+    "load": {
+      "url": "http://localhost:8000",
+      "pattern": "stress",
+      "users": 200,
+      "duration_s": 60,
+      "thresholds": [{"metric": "p95_ms", "op": "<", "value": 1500}]
+    }
+  }
+}

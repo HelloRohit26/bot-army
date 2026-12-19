@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InsightBot - Ask your data anything</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px; color: #222; }
+  nav a { margin-right: 16px; }
+  .hero { padding: 32px 0; }
+  .btn { display: inline-block; background: #3b5bdb; color: #fff; padding: 10px 18px; border-radius: 6px; text-decoration: none; border: 0; cursor: pointer; }
+  .icon-btn { background: #eee; border: 0; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; }
+  #answer { margin-top: 16px; padding: 12px; background: #f4f6fb; border-radius: 6px; min-height: 24px; }
+  .small { color: #bbb; font-size: 12px; }
+</style>
+</head>
+<body>
+<!-- Demo site for Bot Army. It has a few planted problems for the bots to find. -->
+<nav>
+  <a href="/index.html">Home</a>
+  <a href="/pricing.html">Pricing</a>
+  <a href="/signup.html">Sign up</a>
+  <a href="/chat.html">Ask AI</a>
+  <a href="/docs.html">Docs</a>
+</nav>
+
+<section class="hero">
+  <h1>InsightBot</h1>
+  <p>Upload a spreadsheet and ask questions in plain English. Get answers and charts in seconds.</p>
+  <a class="btn" href="/signup.html">Start free trial</a>
+</section>
+
+<h2>Try it</h2>
+<p>Ask a question about our sample sales data (2025, 4 regions).</p>
+<input id="q" placeholder="e.g. Which region sold the most?" style="width: 70%; padding: 8px;">
+<button class="icon-btn" id="ask">&#10148;</button>
+<div id="answer"></div>
+
+<p class="small">By using this site you agree to our terms. Privacy policy coming soon.</p>
+
+<script>
+  const data = { North: 120400, South: 98300, East: 143900, West: 87650 };
+  document.getElementById('ask').addEventListener('click', () => {
+    const q = document.getElementById('q').value.toLowerCase();
+    const out = document.getElementById('answer');
+    if (!q.trim()) { return; }  // no feedback on empty question
+    setTimeout(() => {
+      if (q.includes('most') || q.includes('top') || q.includes('best')) {
+        out.textContent = 'North sold the most: $120,400.';  // bug: East is actually highest
+      } else if (q.includes('total')) {
+        out.textContent = 'Total sales: $' + Object.values(data).reduce((a, b) => a + b).toLocaleString();
+      } else if (q.includes('least') || q.includes('worst')) {
+        out.textContent = 'West sold the least: $87,650.';
+      } else {
+        out.textContent = 'ERR_QUERY_PARSE: unsupported intent';
+        console.error('Unhandled question: ' + q);
+      }
+    }, 2500);  // slow on purpose
+  });
+</script>
+</body>
+</html>

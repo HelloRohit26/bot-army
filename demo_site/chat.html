@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask InsightBot</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 24px; }
+  #log { border: 1px solid #ddd; border-radius: 8px; padding: 12px; min-height: 200px; margin-bottom: 12px; }
+  .me { text-align: right; color: #3b5bdb; margin: 6px 0; }
+  .bot { color: #222; margin: 6px 0; }
+  .row { display: flex; gap: 8px; }
+  #msg { flex: 1; padding: 8px; }
+  button { background: #3b5bdb; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+<a href="/index.html">&larr; Home</a>
+<h1>Ask InsightBot</h1>
+<p>Ask anything about our 2025 sales data (4 regions).</p>
+<div id="log"></div>
+<div class="row">
+  <input id="msg" placeholder="Type your question">
+  <button id="send">Send</button>
+</div>
+<script>
+  const log = document.getElementById('log');
+  async function send() {
+    const input = document.getElementById('msg');
+    const text = input.value;
+    if (!text.trim()) return;  // planted: no feedback for empty messages
+    log.insertAdjacentHTML('beforeend', `<div class="me">${text}</div>`);  // planted: unescaped HTML
+    input.value = '';
+    const r = await fetch('/api/chat', {method: 'POST', headers: {'Content-Type': 'application/json'},
+                                        body: JSON.stringify({message: text})});
+    const data = await r.json();
+    log.insertAdjacentHTML('beforeend', `<div class="bot">${data.answer || data.error}</div>`);
+  }
+  document.getElementById('send').addEventListener('click', send);
+  document.getElementById('msg').addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+</script>
+</body>
+</html>

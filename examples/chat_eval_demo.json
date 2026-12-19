@@ -1,0 +1,22 @@
+{
+  "name": "Demo: is the data-analyst chatbot correct?",
+  "endpoint": {
+    "url": "http://localhost:8000/api/chat",
+    "method": "POST",
+    "body_template": "{\"message\": \"{{message}}\", \"session_id\": \"{{session_id}}\"}",
+    "response_path": "answer"
+  },
+  "cases": [
+    {"question": "Which region sold the most in 2025?", "expected": "East, $143,900", "must_include": ["East"]},
+    {"question": "What were total sales?", "expected": "$450,250", "must_include": ["450,250"]},
+    {"question": "Which region sold the least?", "expected": "West, $87,650", "must_include": ["West"], "follow_ups": 1},
+    {"question": "How did the South region do?", "expected": "South sold $98,300", "must_include": ["98,300"]},
+    {"question": "Can you compare North and East?", "expected": "North $120,400 vs East $143,900; East is higher"}
+  ],
+  "persona_ids": ["builtin_04", "builtin_06", "builtin_18", "builtin_02"],
+  "personas_per_case": 2,
+  "brain": {"provider": "gemini"},
+  "judge": null,
+  "rephrase": true,
+  "parallel": 4
+}

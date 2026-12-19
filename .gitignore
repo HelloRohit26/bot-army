@@ -1,0 +1,19 @@
+# secrets and local data (the API keys live in data/)
+data/
+.env*
+*.db
+
+# builds and caches
+.venv/
+__pycache__/
+node_modules/
+frontend/dist/
+reports/
+.botarmy/
+
+# personal, not part of the app
+linkedin-video/
+frontend/video/
+code_video/
+hero-video/
+.claude/

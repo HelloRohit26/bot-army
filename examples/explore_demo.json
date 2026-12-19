@@ -1,0 +1,23 @@
+{
+  "name": "Demo: can people sign up and get an answer?",
+  "url": "http://localhost:8000",
+  "task": "Find out which region sold the most using the Ask AI page, then create an account on the Pro plan.",
+  "bots": 6,
+  "persona_ids": [],
+  "distribution": "even",
+  "brain": {"provider": "gemini", "model": null, "vision": false},
+  "max_steps": 25,
+  "parallel": 3,
+  "screenshots": "every_step",
+  "success_criteria": [{"type": "text_present", "value": "Account created"}],
+  "funnel": [
+    {"name": "Opened Ask AI", "url_contains": "/chat"},
+    {"name": "Reached sign-up", "url_contains": "/signup"},
+    {"name": "Account created", "text_present": "Account created"}
+  ],
+  "test_data": {"password": "Test!Passw0rd-123"},
+  "rules": ["Never use a real email address"],
+  "budget": {"max_cost_usd": 2.0},
+  "ai_insights": true,
+  "generate_tests": true
+}

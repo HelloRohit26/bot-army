@@ -1,0 +1,33 @@
+{
+  "name": "Demo: login + orders under a traffic spike",
+  "url": "http://localhost:8000",
+  "pattern": "spike",
+  "users": 300,
+  "duration_s": 90,
+  "workers": 2,
+  "scenarios": [
+    {
+      "name": "logged-in customer", "weight": 3, "think_min_s": 0.5, "think_max_s": 2,
+      "steps": [
+        {"name": "login", "method": "POST", "path": "/api/login",
+         "json_body": {"email": "{{random_email}}", "password": "{{password}}"},
+         "checks": [{"type": "status", "value": 200}, {"type": "json_path_exists", "value": "token"}],
+         "extract": [{"var": "token", "source": "json", "path": "token"}]},
+        {"name": "my orders", "path": "/api/orders", "headers": {"Authorization": "Bearer {{token}}"},
+         "checks": [{"type": "status", "value": 200}, {"type": "max_latency_ms", "value": 800}]},
+        {"name": "sales report", "path": "/api/report", "checks": [{"type": "status_below", "value": 500}]}
+      ]
+    },
+    {
+      "name": "visitor", "weight": 1,
+      "steps": [{"path": "/"}, {"path": "/pricing.html"}, {"path": "/api/flaky"}]
+    }
+  ],
+  "data_rows": [{"password": "pw-one"}, {"password": "pw-two"}],
+  "thresholds": [
+    {"metric": "p95_ms", "op": "<", "value": 1000},
+    {"metric": "server_failure_rate", "op": "<", "value": 0.02},
+    {"metric": "check_pass_rate", "op": ">=", "value": 0.95}
+  ],
+  "auto_stop": {"enabled": true, "server_failure_rate": 0.5, "sustained_s": 10}
+}

@@ -1,0 +1,6 @@
+anthropic>=2.18      # Claude brain
+google-genai>=3.0    # Gemini brain
+playwright>=1.48     # real browsers for smart / monkey bots
+httpx>=0.28          # load engine + chat evaluator
+fastapi>=0.115       # backend API for the frontend
+uvicorn>=0.30        # API server
