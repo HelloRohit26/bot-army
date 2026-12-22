@@ -1,5 +1,5 @@
 # secrets and local data (the API keys live in data/)
-data/
+/data/
 .env*
 *.db
 
@@ -8,7 +8,7 @@ data/
 __pycache__/
 node_modules/
 frontend/dist/
-reports/
+/reports/
 .botarmy/
 
 # personal, not part of the app
